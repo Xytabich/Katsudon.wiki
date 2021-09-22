@@ -1,35 +1,58 @@
-# Katsudon basics
-### Compilation
-Katsudon searches for all MonoBehaviour's assemblies marked with the `UdonAsm` attribute. This will also include MonoBehaviour'y located in ready-made libraries (dll files).
-Then these scripts are compiled and files with a compiled program for udon are created next to the script or library file.
+### General
+The execution of programs on Udon and CLR is different, namely:
+- The main difference is that the instruction set in Udon is only intended to work with addresses, not values.
+- Udon uses a stack of addresses, not a stack of values ​​like the CLR. So some things such as recursion are quite expensive to implement in terms of performance.
+- CLR can use some arithmetic or logical operations directly on "raw" data, so all integers (like byte, short and etc.) are converted to 32 or 64 bit numbers.
+While in Udon it is necessary to use a strongly typed method, and this can lead to constant number conversions.
 
-**Attention:** these files are a connecting link between the UdonBehaviour on the stage and the script, so it is not advisable to delete them in order to avoid damage to the scene.
+Katsudon does not support some of the tricks that can be used in IL, such as the ternary operator:
+```csharp
+int GetByCondition(bool condition)
+{
+	return condition ? this.a : this.b;
+}
+```
+It can be implemented in 2 ways:
+1) Created by the compiler:
+```
+ldarg.1		//loading condition argument
+brfalse.s 8	//jump to another action
+ldarg.0		//loading object instance
+ldfld<a>	//loading field `a`
+br.s 6		//jumping to end
+ldarg.0		//loading object instance
+ldfld<b>	//loading field `b`
+ret
+```
+2) Using optimizations:
+```
+ldarg.0		//loading object instance
+ldarg.1		//loading condition argument
+brfalse.s 6	//jump to another action
+ldfld<a>	//loading field `a`
+ret
+ldfld<b>	//loading field `b`
+ret
+```
+Since Katsudon processes the assembler in a linear fashion, without considering transitions, such tricks can cause compilation errors, so it is recommended to use only automatically generated IL code.
 
-_Note:_ if you have problems with the build, or want to rebuild the build, you can use the `Katsudon/Force Rebuild` menu.
+### Not supported functionality
+- Custom data types that are not inheritors of MonoBehaviour's are not yet supported
+- Recursion is not supported, and most likely will not be introduced
 
-### Project
-Katsudon caches Udon-supported functions in advance, and there is a file named `Katsudon/Cache/UdonPartsCache.cs` for this.
-Sometimes an error can occur in this file - this can happen when updating the version of Udon, for example. In this case, you can simply delete the file and it will be recreated.
-If, for some reason, Katsudon did not rebuild this file, and you get errors about unsupported functions, you can manually rebuild it using the `Katsudon/Refresh Udon Cache` menu.
+### Supported functionality
+- Supports inheritance, interfaces, abstract and generic types. But so far this only works between types from katsudon assemblies.
+- Method overloading supported
+- Static methods are supported, they are inlined into the executable code
+- Supported attribute `[MethodImpl (MethodImplOptions.AggressiveInlining)]` for private method
+- The `checked` and `unchecked` context is supported when converting values, but it is recommended to always use `checked` as it uses fewer udon operations
+- Delegates and events are supported, but without in/out/ref arguments
 
-To quickly create an environment for Katsudon scripts, there is a command `Create/UDON Assembly Folder` in the project menu.
-Basic files are created inside this folder:
-- Assembly Definition - is a unit file for defining a custom library. You can assign links to required assemblies or libraries through this file.
-- AssemblyInfo.cs - meta file, it contains the assembly label `[assembly: UdonAsm]`.
-- csc.rsp - instructions to the compiler for an optimal build: release build and using the `checked` context.
-
-### Inspector and Scene
-After compilation, the script can be added to any object on the stage (in the usual ways - by dragging and dropping or through the Add Component menu), then it is automatically converted to UdonBehaviour.
-For each UdonBehaviour using a program compiled by Katsudon, a proxy is created from the source script. This proxy is used to display the editor, so any custom editor is supported.
-In the inspector, a UdonBehaviour with a proxy is displayed with two headers, with the proxy marked with an orange line on the side.
-
-[[img]]
-
-_Note:_ two headers are required for separate management of proxy and UdonBehaviour.
-
-The proxy is also used to display gizmos. Gizmos drawing events are ignored by the compiler, so any code can be executed there.
-You can also mark helper methods with `[Conditional("UNITY_EDITOR")]` so that they are not included in the build list.
-Note, however, that this code should only read the state and not modify or delete the proxy, as this may lead to unexpected behavior.
-
-In the playmode, all changes that occur to the variables in the UdonBehaviour are copied to the proxy, so the value of these variables is always up to date.
-However, only changes registered by the unity editor are passed to the UdonBehaviour.
+### Functional differences
+- Casting of types and as/is completely works only for types from katsudon assemblies. Otherwise, the conversion is skipped.
+- In/out/ref arguments are only supported for methods with inlining
+- Generic methods (i.e. methods that have their own set of generic parameters, and not methods defined in a generic type) are not fully supported, but only for methods with inlining
+- The `unchecked` context is always used for arithmetic operations
+- Properties and methods with simple assignment or return values ​​when called will be omitted and fields will be used directly
+- Constructors are executed at compile time, so all values ​​will be "frozen" at compile time.
+For example: `private DateTime startTime = DateTime.Now;` will have the date and time at the time of assembly, and not at the time of loading the UdonBehaviour, so such things should be assigned in Start or other methods.
