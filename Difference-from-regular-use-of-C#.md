@@ -36,6 +36,10 @@ ret
 ```
 Since Katsudon processes the assembler in a linear fashion, without considering transitions, such tricks can cause compilation errors, so it is recommended to use only automatically generated IL code.
 
+### Not supported functionality
+- Custom data types that are not inheritors of MonoBehaviour's are not yet supported
+- Recursion is not supported, and most likely will not be introduced
+
 ### Supported functionality
 - Supports inheritance, interfaces, abstract and generic types. But so far this only works between types from katsudon assemblies.
 - Method overloading supported
@@ -43,10 +47,6 @@ Since Katsudon processes the assembler in a linear fashion, without considering 
 - Supported attribute `[MethodImpl (MethodImplOptions.AggressiveInlining)]` for private method
 - The checked and unchecked context is supported when converting values, but it is recommended to always use checked as it uses fewer udon operations
 - Delegates and events are supported, but no in/out/ref arguments
-
-### Not supported functionality
-- Custom data types that are not inheritors of MonoBehaviour's are not yet supported
-- Recursion is not supported, and most likely will not be introduced
 
 ### Functional differences
 - Casting of types and as/is completely works only for types from katsudon assemblies. Otherwise, the conversion is skipped.
