@@ -12,7 +12,7 @@ Specifics of working with Udon:
 - The order of execution is configured through the standard Unity menu, or through the `DefaultExecutionOrder` attribute. Note that this order only affects UdonBehaviors.
 - Types from katsudon assemblies can use some methods for UdonBehaviour, for example `RequestSerialization` and `DisableInteractive`. They are available through extension methods from `AbstractCallsHelper`.
 - Variables to be synchronized are marked using the `Sync` attribute, and you must specify the type of synchronization `SyncMode`.
-- To listen for a variable change event a method with the OnVariableChanged attribute is used, for which you must specify the field name.
+- To listen for a variable change event a method with the `OnVariableChanged` attribute is used, for which you must specify the field name.
 
 Unlike the usual Udon functionality Katsudon also supports:
 - GetComponents for your own types
