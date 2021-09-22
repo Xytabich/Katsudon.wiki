@@ -1,6 +1,6 @@
 ### General
 The execution of programs on Udon and CLR is different, namely:
-- The main difference is that the instruction set in Udon is only intended to work with addresses, not their values.
+- The main difference is that the instruction set in Udon is only intended to work with addresses, not values.
 - Udon uses a stack of addresses, not a stack of values ​​like the CLR. So some things such as recursion are quite expensive to implement in terms of performance.
 - CLR can use some arithmetic or logical operations directly on "raw" data, so all integers (like byte, short and etc.) are converted to 32 or 64 bit numbers.
 While in Udon it is necessary to use a strongly typed method, and this can lead to constant number conversions.
