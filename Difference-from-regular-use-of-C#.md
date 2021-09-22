@@ -47,6 +47,7 @@ Since Katsudon processes the assembler in a linear fashion, without considering 
 - Supported attribute `[MethodImpl (MethodImplOptions.AggressiveInlining)]` for private method
 - The `checked` and `unchecked` context is supported when converting values, but it is recommended to always use `checked` as it uses fewer udon operations
 - Delegates and events are supported, but without in/out/ref arguments
+- Custom enums are supported
 
 ### Functional differences
 - Casting of types and as/is completely works only for types from katsudon assemblies. Otherwise, the conversion is skipped.
