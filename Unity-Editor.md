@@ -53,3 +53,5 @@ If you have a proxy method that does not need to be compiled, mark it with the `
 ### Writing custom modules for Katsudon
 This feature has not yet been documented, as some parts are planned to be reworked.
 If you still want to add your own add-ons for the compiler, you can use the modules implemented in Katsudon as an example.
+
+If you have katsudon dependent code, you can use the `VRC_KATSUDON` definition symbol.
