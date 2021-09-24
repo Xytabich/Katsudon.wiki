@@ -3,6 +3,8 @@
 Katsudon searches for all MonoBehaviour's assemblies marked with the `UdonAsm` attribute. This will also include MonoBehaviour'y located in ready-made libraries (dll files).
 Then these scripts are compiled and files with a compiled program for udon are created next to the script or library file.
 
+All Katsudon types are marked with Guid, and these Guid's are unique to each pc. Therefore, when transferring scripts to another PC, the Guid's will be different for the same types.
+
 All classes are compiled and stored directly in SerializedUdonProgramAsset, bypassing UdonAssemblyProgramAsset. This creates less garbage in the project, and the program is used to link the script and the UdonBehaviour on scene. Therefore, be careful not to delete this asset, otherwise the links on the scene will be broken.
 
 _Note:_ if you have problems with the build or you want to rebuild all assemblies, use the `Katsudon/Force Rebuild` menu.
