@@ -9,29 +9,27 @@ Editing of several objects at the same time is supported.
 
 #### Script inspector
 If the script is part of the katsudon assembly, then a link to the compiled program is shown.
-[img]
+[[script-inspector.png]]
 
 #### Program inspector
 If this program was compiled by katsudon, a link to the script is shown.
-[img]
+[[img/program-inspector.png]]
 
 Additionally, a button "Show disassembly" has been added for all programs, which will open a window for viewing the program and the values ​​of variables.
-[img]
+[[program-disassembler.png]]
 
 #### Exceptions parser
 There are 2 options:
 1) Built into the editor, if errors related to katsudon scripts appear in the console, an additional message will be displayed with a link to the script and a line.
-[img]
-
 2) Parsing window (menu `Katsudon/Udon Exceptions Parser`) - if you need to parse the log file from VRChat - specify the path to the file and click" Parse ". All errors related to katsudon will be shown.
 You can also directly specify the Guid and the position of the opcode to display a link to a script and a string.
-[img]
+[[img/exceptions-parser.png]]
 
 The parser supports simple stack traces for inline methods.
 
 #### Unity events
 For Unity events, an editor was made that displays a list of events that can be sent to the script. When an event is selected, the SendCustomEvent function with the event name will be automatically substituted.
-[img]
+[[img/unity-event.png]]
 
 #### Optional
 - Menu `Katsudon/Force Rebuild` - forcibly recompile all assemblies
@@ -54,4 +52,4 @@ If you have a proxy method that does not need to be compiled, mark it with the `
 This feature has not yet been documented, as some parts are planned to be reworked.
 If you still want to add your own add-ons for the compiler, you can use the modules implemented in Katsudon as an example.
 
-If you have katsudon dependent code, you can use the `VRC_KATSUDON` definition symbol.
+If you have Katsudon dependent code, you can use the `VRC_KATSUDON` definition symbol.
