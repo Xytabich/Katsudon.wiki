@@ -39,6 +39,7 @@ Since Katsudon processes the assembler in a linear fashion, without considering 
 ### Not supported functionality
 - Custom data types that are not inheritors of MonoBehaviour's are not yet supported
 - Recursion is not supported, and most likely will not be introduced
+- Static fields are not yet supported
 
 ### Supported functionality
 - Supports inheritance, interfaces, abstract and generic types. But so far this only works between types from katsudon assemblies.
