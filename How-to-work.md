@@ -27,4 +27,4 @@ This can help create more complex structures without high performance overhead.
 These methods can also use in/out/ref arguments to access variables directly.
 By the way, the use of reference arguments, as well as the `[ReadOnly(true)]` attribute for them, will help to optimize the calls of inline methods a little.
 
-An example of such methods: the [List]() collection replacement.
+An example of such methods: the [List](https://github.com/Xytabich/Katsudon/blob/main/Assets/Katsudon%20Example/Scripts/ListUtils.cs) collection replacement.
