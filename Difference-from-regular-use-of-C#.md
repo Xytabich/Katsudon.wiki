@@ -18,7 +18,7 @@ ldarg.0		//loading object instance
 ldarg.1		//loading condition argument
 brfalse.s 7	//jump to another action
 ldfld<a>	//loading field `a`
-br.s 5
+br.s 5		//jump to end
 ldfld<b>	//loading field `b`
 ret
 ```
