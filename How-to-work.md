@@ -20,6 +20,10 @@ Unlike the usual Udon functionality Katsudon also supports:
 - The `print` method from MonoBehaviour
 - Calling methods via SendMessage/SendMessageUpwards/BroadcastMessage, but always `SendMessageOptions.DontRequireReceiver` is used
 
+### VRC Events
+These events work the same way as Unity events, i.e. you just need to write a method with the appropriate name and parameters anywhere in the code.
+A list of some events can be found in the VRChat [documentation](https://docs.vrchat.com/docs/event-nodes).
+
 ### Method inlining
 Katsudon supports inlining static methods, and private methods marked with the `[MethodImpl(MethodImplOptions.AggressiveInlining)]` attribute.
 This can help create more complex structures without high performance overhead.
