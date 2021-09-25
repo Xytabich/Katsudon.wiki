@@ -5,36 +5,24 @@ The execution of programs on Udon and CLR is different, namely:
 - CLR can use some arithmetic or logical operations directly on "raw" data, so all integers (like byte, short and etc.) are converted to 32 or 64 bit numbers.
 While in Udon it is necessary to use a strongly typed method, and this can lead to constant number conversions.
 
-Katsudon does not support some of the tricks that can be used in IL, such as the ternary operator:
+Katsudon does not support some of the optimization tricks that can be used in IL, such as the ternary operator:
 ```csharp
 int GetByCondition(bool condition)
 {
 	return condition ? this.a : this.b;
 }
 ```
-It can be implemented in 2 ways:
-1) Created by the compiler:
-```
-ldarg.1		//loading condition argument
-brfalse.s 8	//jump to another action
-ldarg.0		//loading object instance
-ldfld<a>	//loading field `a`
-br.s 6		//jumping to end
-ldarg.0		//loading object instance
-ldfld<b>	//loading field `b`
-ret
-```
-2) Using optimizations:
+It can be implemented as:
 ```
 ldarg.0		//loading object instance
 ldarg.1		//loading condition argument
-brfalse.s 6	//jump to another action
+brfalse.s 7	//jump to another action
 ldfld<a>	//loading field `a`
-ret
+br.s 5
 ldfld<b>	//loading field `b`
 ret
 ```
-Since Katsudon processes the assembler in a linear fashion, without considering transitions, such tricks can cause compilation errors, so it is recommended to use only automatically generated IL code.
+Since Katsudon handles the assembler in a linear fashion, without considering branching, such tricks can cause compilation errors, so it is not recommended to use such things for now. But this will be fixed in the future.
 
 ### Not supported functionality
 - Custom data types that are not inheritors of MonoBehaviour's are not yet supported
