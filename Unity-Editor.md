@@ -43,6 +43,7 @@ For Unity events, an editor was made that displays a list of events that can be 
 #### Optional
 - Menu `Katsudon/Force Rebuild` - forcibly recompile all assemblies
 - Menu `Katsudon/Refresh Udon Cache` - forcibly refresh the cache file` Katsudon/Cache/UdonPartsCache.cs`
+- Menu `Katsudon/Convert Scene` - Converts all scripts from Katsudon assemblies on scene to UdonBehaviour. This may be needed if you want to convert a scene from other projects.
 
 ### How proxy works
 For every UdonBehaviour using Katsudon, a proxy script is created on the stage. This is the same script that was used to compile the program, but it is not saved on the stage and is hidden.
