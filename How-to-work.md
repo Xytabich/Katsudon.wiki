@@ -17,6 +17,7 @@ Specifics of working with Udon:
 Unlike the usual Udon functionality Katsudon also supports:
 - GetComponents for your own types
 - All kinds of Instantiate
+- TryGetComponent
 - The `print` method from MonoBehaviour
 - Calling methods via SendMessage/SendMessageUpwards/BroadcastMessage, but always `SendMessageOptions.DontRequireReceiver` is used
 
