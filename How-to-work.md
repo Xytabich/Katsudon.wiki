@@ -15,7 +15,7 @@ Specifics of working with Udon:
 - To listen for a variable change event a method with the `OnVariableChanged` attribute is used, for which you must specify the field name.
 
 Unlike the usual Udon functionality Katsudon also supports:
-- GetComponents for your own types
+- GetComponent's for your own types
 - All kinds of Instantiate
 - TryGetComponent
 - The `print` method from MonoBehaviour
