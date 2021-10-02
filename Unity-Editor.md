@@ -56,7 +56,7 @@ If Unity registers changes to proxy serializable fields, those changes will be p
 If you have a custom script to modify the proxy, use `EditorUtility.SetDirty` to add the proxy to the copy queue.
 Or you can use the `ProxyUtils.CopyFieldsToBehaviour` method if you need to pass values ​​instantly.
 
-If you have a proxy method that does not need to be compiled, mark it with the `[Conditional("UNITY_EDITOR")]` attribute.
+If you have a proxy method that does not need to be compiled, mark it with the `[Conditional("UNITY_EDITOR")]` attribute. The `UNITY_EDITOR` definition symbol has no effect on Katsudon compilation.
 
 ### Writing custom modules for Katsudon
 This feature has not yet been documented, as some parts are planned to be reworked.
