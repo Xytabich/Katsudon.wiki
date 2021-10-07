@@ -52,6 +52,8 @@ This proxy is used for several purposes:
 - Displaying gizmos if the script has OnDrawGizmos/OnDrawGizmosSelected functions
 - Display in the list of links of objects on the scene
 
+Serialization of custom data types requires an explicit definition of the position of the field in the type, since custom types are packed into an array when used in Udon. The `[FieldPosition (...)]` attribute is used to indicate the position. It is undesirable to change the sequence number of a field after its declaration, as this may lead to the reset of this field.
+
 If Unity registers changes to proxy serializable fields, those changes will be propagated to UdonBehaviour.
 If you have a custom script to modify the proxy, use `EditorUtility.SetDirty` to add the proxy to the copy queue.
 Or you can use the `ProxyUtils.CopyFieldsToBehaviour` method if you need to pass values ​​instantly.
