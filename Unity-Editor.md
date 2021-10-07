@@ -60,6 +60,8 @@ Or you can use the `ProxyUtils.CopyFieldsToBehaviour` method if you need to pass
 
 If you have a proxy method that does not need to be compiled, mark it with the `[Conditional("UNITY_EDITOR")]` attribute. The `UNITY_EDITOR` definition symbol has no effect on Katsudon compilation.
 
+**Note:** at the moment there is a bug due to which the internal state of some data types (arrays and classes) can be overwritten with an incorrect one when changing the proxy. This is due to the fact that the proxy does not always know the state of the object, so if you have similar types in the behaviour, use the "Pull Values From Behaviour" menu in the proxy. This will get the current state of the behaviour.
+
 ### Writing custom modules for Katsudon
 This feature has not yet been documented, as some parts are planned to be reworked.
 If you still want to add your own add-ons for the compiler, you can use the modules implemented in Katsudon as an example.
