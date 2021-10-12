@@ -20,7 +20,7 @@ Katsudon may not support some of the optimization tricks that can be used in IL.
 - The `checked` and `unchecked` context is supported when converting values, but it is recommended to always use `checked` as it uses fewer udon operations
 - Delegates and events are supported, but without in/out/ref arguments
 - Custom enums are supported
-- Custom data types are supported (but with differences, more details below)
+- Custom classes are supported (but with differences, more details below)
 
 ### Functional differences
 - Casting of types and as/is completely works only for types from katsudon assemblies. Otherwise, the conversion is skipped.
@@ -28,6 +28,6 @@ Katsudon may not support some of the optimization tricks that can be used in IL.
 - Generic methods (i.e. methods that have their own set of generic parameters, and not methods defined in a generic type) are not fully supported, but only for methods with inlining
 - The `unchecked` context is always used for arithmetic operations
 - Properties and methods with simple assignment or return values ​​when called will be omitted and fields will be used directly
-- Custom data types (those that are not behaviors) do not support inheritance and implementation of interfaces at the moment. Constructors and methods of these classes are inlined when called.
+- Custom data types (classes) do not support inheritance and implementation of interfaces at the moment. Constructors and methods of these classes are inlined when called.
 - Constructors are executed at compile time, so all values ​​will be "frozen" at compile time.
 For example: `private DateTime startTime = DateTime.Now;` will have the date and time at the time of assembly, and not at the time of loading the UdonBehaviour, so such things should be assigned in Start or other methods.
