@@ -23,7 +23,7 @@ Basic files are created inside this folder:
 ### Inspector and Scene
 After compilation, the script can be added to any object on the stage (in the usual ways - by dragging and dropping or through the Add Component menu), then it is automatically converted to UdonBehaviour.
 For each UdonBehaviour using a program compiled by Katsudon, a proxy is created from the source script. This proxy is used to display the editor, so any custom editor is supported.
-In the inspector, a UdonBehaviour with a proxy is displayed with two headers, with the proxy marked with an orange line on the side.
+In the inspector - UdonBehaviour with a proxy is marked with an orange line on the side.
 
 [[img/inspector.png]]
 
