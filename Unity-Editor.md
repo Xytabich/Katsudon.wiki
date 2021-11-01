@@ -2,8 +2,8 @@
 #### UdonBehaviour Editor
 
 [[img/inspector-info.png]]
-1) UdonBehaviour header - used to interact with the original
-2) Proxy header - drawn under the UdonBehaviour's header, you can use presets, use simple functions like Reset and Edit Script, as well as drag-and-drop.
+1) Proxy inspector - Almost all standard operations are supported, except for custom items in the popup menu and changing the order of the script in the inspector by drag-and-drop.
+1) UdonBehaviour drag-and-drop handle - used to drag reference to scripts or change the order of the script in the inspector
 3) UdonBehaviour settings
 4) Proxy editor - standard or custom proxy editor
 
