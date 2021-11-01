@@ -27,8 +27,6 @@ In the inspector, a UdonBehaviour with a proxy is displayed with two headers, wi
 
 [[img/inspector.png]]
 
-_Note:_ two headers are required for separate management of proxy and UdonBehaviour.
-
 The proxy is also used to display gizmos. Gizmos drawing events are ignored by the compiler, so any code can be executed there.
 You can also mark helper methods with `[Conditional("UNITY_EDITOR")]` so that they are not included in the build list.
 Note, however, that this code should only read the state and not modify or delete the proxy, as this may lead to unexpected behavior.
