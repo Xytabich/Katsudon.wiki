@@ -9,7 +9,7 @@
 
 Editing of several objects at the same time is supported.
 
-The proxy server is marked with an orange line on the left, so you can always recognize it.
+The proxy is marked with an orange line on the left, so you can always recognize it.
 
 #### Script inspector
 If the script is part of the katsudon assembly, then a link to the compiled program is shown.
