@@ -29,5 +29,5 @@ Katsudon may not support some of the optimization tricks that can be used in IL.
 - The `unchecked` context is always used for arithmetic operations
 - Properties and methods with simple assignment or return values ​​when called will be omitted and fields will be used directly
 - Custom data types (classes) do not support inheritance and implementation of interfaces at the moment. Constructors and methods of these classes are inlined when called.
-- Constructors are executed at compile time, so all values ​​will be "frozen" at compile time.
+- Behaviours constructors are executed at compile time, so all values ​​will be "frozen" at compile time.
 For example: `private DateTime startTime = DateTime.Now;` will have the date and time at the time of assembly, and not at the time of loading the UdonBehaviour, so such things should be assigned in Start or other methods.
