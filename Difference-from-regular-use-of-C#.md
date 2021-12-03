@@ -8,7 +8,7 @@ While in Udon it is necessary to use a strongly typed method, and this can lead 
 Katsudon may not support some of the optimization tricks that can be used in IL.
 
 ### Not supported functionality
-- Custom structure types are not supported
+- Custom struct types are not supported because they must always be copied, which is bad for performance. But perhaps they will be introduced but with a warning at compile time.
 - Recursion is not supported, and most likely will not be introduced
 - Static fields are not yet supported
 
