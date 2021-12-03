@@ -16,7 +16,7 @@ Katsudon may not support some of the optimization tricks that can be used in IL.
 - Supports inheritance, interfaces, abstract and generic types for behaviors. But so far this only works between types from katsudon assemblies.
 - Method overloading supported
 - Static methods are supported, they are inlined into the executable code
-- Supported attribute `[MethodImpl (MethodImplOptions.AggressiveInlining)]` for private method
+- Supported attribute `[MethodImpl(MethodImplOptions.AggressiveInlining)]` for private method
 - The `checked` and `unchecked` context is supported when converting values, but it is recommended to always use `checked` as it uses fewer udon operations
 - Delegates and events are supported, but without in/out/ref arguments
 - Custom enums are supported
