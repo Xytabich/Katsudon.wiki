@@ -10,7 +10,7 @@ All classes are compiled and stored directly in SerializedUdonProgramAsset, bypa
 _Note:_ if you have problems with the build or you want to rebuild all assemblies, use the `Katsudon/Force Rebuild` menu.
 
 ### Project
-Katsudon caches Udon-supported functions in advance, and there is a file named `Katsudon/Cache/UdonPartsCache.cs` for this.
+Katsudon caches Udon-supported functions in advance, and there is a file named `Katsudon/Editor/Cache/UdonPartsCache.cs` for this.
 Sometimes an error can occur in this file - this can happen when updating the version of Udon, for example. In this case, you can simply delete the file and it will be recreated.
 If, for some reason, Katsudon did not rebuild this file, and you get errors about unsupported functions, you can manually rebuild it using the `Katsudon/Refresh Udon Cache` menu.
 
