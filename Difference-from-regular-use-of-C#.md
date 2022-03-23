@@ -20,6 +20,7 @@ Katsudon may not support some of the optimization tricks that can be used in IL.
 - The `checked` and `unchecked` context is supported when converting values, but it is recommended to always use `checked` as it uses fewer udon operations
 - Delegates and events are supported, but without in/out/ref arguments
 - Custom enums are supported
+- Using `Nullable<T>`(example: `int? intOrNull;`) are supported
 - Custom classes are supported (but with differences, more details below)
 
 ### Functional differences
