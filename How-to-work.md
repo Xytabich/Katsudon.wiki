@@ -6,7 +6,7 @@ You can create an assembly folder with basic setup via the `Create/UDON Assembly
 
 It is not recommended to use the `UdonAsm` attribute for a standard Unity assembly, as Katsudon will recompile the assembly whenever the scripts in the project are changed.
 
-In the future, you can work with scripts as usual, but not all C# functionality is supported, read [Difference from regular use of C#](https://github.com/Xytabich/Katsudon/wiki/Difference-from-regular-use-of-C%23) as well as the Udon documentation.
+In general, you can work with scripts as usual, but not all C# functionality is supported, read [Difference from regular use of C#](https://github.com/Xytabich/Katsudon/wiki/Difference-from-regular-use-of-C%23) as well as the Udon documentation.
 
 Specifics of working with Udon:
 - The order of execution is configured through the standard Unity menu, or through the `DefaultExecutionOrder` attribute. Note that this order only affects UdonBehaviors.
