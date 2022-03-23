@@ -2,7 +2,7 @@
 Since Katsudon only compiles assemblies with the `UdonAsm` attribute, you need to create an Assembly Definition or library.
 When compiling, it is advisable to specify the `checked` context, as this will reduce the number of udon operations.
 
-You can create an assembly folder with basic parameters via the `Create/UDON Assembly Folder` menu.
+You can create an assembly folder with basic setup via the `Create/UDON Assembly Folder` menu.
 
 It is not recommended to use the `UdonAsm` attribute for a standard Unity assembly, as Katsudon will recompile the assembly whenever the scripts in the project are changed.
 
